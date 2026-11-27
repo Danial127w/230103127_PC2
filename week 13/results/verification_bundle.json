@@ -1,0 +1,9 @@
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Danial Narbayev",
+  "student_id": 230103127,
+  "omp_layer": "omp",
+  "cpu_cores": 8,
+  "verification_digest": "B80D80781F95348C5841",
+  "demo_mode": true
+}

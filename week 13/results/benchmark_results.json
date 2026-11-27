@@ -1,0 +1,71 @@
+{
+  "task1": {
+    "1": {
+      "seconds": 0.7264277909998782,
+      "workers_used": 1
+    },
+    "2": {
+      "seconds": 0.004304542002500966,
+      "workers_used": 2
+    },
+    "4": {
+      "seconds": 0.0030418750102398917,
+      "workers_used": 4
+    },
+    "8": {
+      "seconds": 0.0038361249899026006,
+      "workers_used": 8
+    }
+  },
+  "task2": {
+    "1": {
+      "unpadded_seconds": 0.29011283301224466,
+      "padded_seconds": 0.34507275000214577,
+      "equal": true
+    },
+    "2": {
+      "unpadded_seconds": 0.039518834004411474,
+      "padded_seconds": 0.03950283299491275,
+      "equal": true
+    },
+    "4": {
+      "unpadded_seconds": 0.041097708002780564,
+      "padded_seconds": 0.04104395800095517,
+      "equal": true
+    },
+    "8": {
+      "unpadded_seconds": 0.05071125000540633,
+      "padded_seconds": 0.0515587499976391,
+      "equal": true
+    }
+  },
+  "task3": {
+    "static_seconds": 0.5467059999937192,
+    "balanced_seconds": 0.43953945800603833,
+    "static_imbalance": 1.0025203460048433,
+    "balanced_imbalance": 1.0197560056918056
+  },
+  "task4": {
+    "1": {
+      "seconds": 0.738181958993664,
+      "max_abs_diff_vs_1_thread": 0.0
+    },
+    "2": {
+      "seconds": 0.17029012501006946,
+      "max_abs_diff_vs_1_thread": 0.0
+    },
+    "4": {
+      "seconds": 0.12584408299881034,
+      "max_abs_diff_vs_1_thread": 0.0
+    },
+    "8": {
+      "seconds": 0.13104129199928138,
+      "max_abs_diff_vs_1_thread": 0.0
+    }
+  },
+  "diagnoses": {
+    "task1": "A read-modify-write update is not an indivisible operation, so concurrent threads can overwrite one another's increments. Thread-private rows remove write conflicts because each worker updates only its own histogram. The rows are merged after the parallel region in a fixed order. Floating-point addition is not associative, so changing the grouping or order can produce slightly different sums even when integer counts are correct. A deterministic reduction order makes the result repeatable for a fixed thread configuration.",
+    "task2": "False sharing occurs when independent thread variables occupy the same cache line. The cores repeatedly request exclusive ownership of that line, causing coherence invalidations and cache-line transfers. Padding separates active counters so different workers normally write different cache lines. The arithmetic and number of stores remain unchanged, isolating memory-layout effects. Actual speedup depends on the processor cache hierarchy and runtime scheduling.",
+    "task3": "The static loop assigns contiguous row ranges, so a worker receiving expensive rows can become a straggler. The demonstration scheduler assigns small chunks in a cyclic pattern across workers, spreading expensive rows more evenly. Each row is written exactly once, so output values remain independent of execution order. The operation counters estimate work assigned to each worker. This is a deterministic chunk-distribution demonstration rather than a lock-free atomic queue implementation."
+  }
+}
