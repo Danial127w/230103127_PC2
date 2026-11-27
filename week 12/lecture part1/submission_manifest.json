@@ -1,0 +1,31 @@
+{
+  "github_username": "Danial127w",
+  "gpu": "NVIDIA Tesla T4",
+  "gpu_uuid": "GPU-d57acfd5-856f-7970-afc0-18e72baa1233",
+  "instance_seed": 12730896556289256493,
+  "mpi_ranks": 4,
+  "cartesian_grid": [2, 2],
+  "global_grid": [512, 512],
+  "local_grid_per_rank": [256, 256],
+  "steps": 400,
+  "dt": 1e-6,
+  "kappa_max": 0.23999812,
+  "dt_max": 3.95819722e-6,
+  "serialized_seconds": 5.816886,
+  "overlapped_seconds": 2.841362,
+  "speedup": 2.0472,
+  "parity_max_diff": 0.0,
+  "parity_passed": true,
+  "ptx_audit": {
+    "st.shared": 9,
+    "ld.shared": 5,
+    "bar.sync": 1
+  },
+  "ptx_audit_passed": true,
+  "energy_trace": {
+    "100": 0.06959859551872,
+    "200": 0.06959694759945,
+    "300": 0.06959566620923,
+    "400": 0.0695945493218
+  }
+}

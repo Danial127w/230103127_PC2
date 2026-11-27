@@ -1,0 +1,103 @@
+{
+  "git_username": "Danial127w",
+  "logical_cores": 8,
+  "cpu_model": "arm64::arm::8",
+  "architecture": "arm64",
+  "cache_line_size_bytes": 128,
+  "instance_seed": 5236806393723343100,
+  "affinity_supported": false,
+  "num_threads": 4,
+  "iterations_per_thread": 60000000,
+  "stride_results": {
+    "1": {
+      "elapsed_ns": 331250,
+      "elapsed_seconds": 0.00033125,
+      "ns_per_update": 0.0013802083333333333,
+      "context_switches": {
+        "voluntary": 0,
+        "involuntary": 17
+      },
+      "parity_passed": true
+    },
+    "4": {
+      "elapsed_ns": 303459,
+      "elapsed_seconds": 0.000303459,
+      "ns_per_update": 0.0012644125,
+      "context_switches": {
+        "voluntary": 0,
+        "involuntary": 19
+      },
+      "parity_passed": true
+    },
+    "8": {
+      "elapsed_ns": 238416,
+      "elapsed_seconds": 0.000238416,
+      "ns_per_update": 0.0009934,
+      "context_switches": {
+        "voluntary": 0,
+        "involuntary": 15
+      },
+      "parity_passed": true
+    },
+    "16": {
+      "elapsed_ns": 171375,
+      "elapsed_seconds": 0.000171375,
+      "ns_per_update": 0.0007140625,
+      "context_switches": {
+        "voluntary": 0,
+        "involuntary": 16
+      },
+      "parity_passed": true
+    }
+  },
+  "private_baseline": {
+    "elapsed_ns": 195959,
+    "elapsed_seconds": 0.000195959,
+    "ns_per_update": 0.0008164958333333333,
+    "context_switches": {
+      "voluntary": 0,
+      "involuntary": 19
+    },
+    "parity_passed": true
+  },
+  "stride_final_values": {
+    "1": [
+      1525897212,
+      1525897313,
+      1525897414,
+      1525897515
+    ],
+    "4": [
+      1525897212,
+      1525897313,
+      1525897414,
+      1525897515
+    ],
+    "8": [
+      1525897212,
+      1525897313,
+      1525897414,
+      1525897515
+    ],
+    "16": [
+      1525897212,
+      1525897313,
+      1525897414,
+      1525897515
+    ]
+  },
+  "private_final_values": [
+    1525897212,
+    1525897313,
+    1525897414,
+    1525897515
+  ],
+  "stride_1_vs_stride_8_slowdown": 1.389378229649017,
+  "exact_state_parity": true,
+  "llvm_audit": {
+    "helper_native_i64_load_count": 2,
+    "helper_native_i64_store_count": 1,
+    "python_object_fallback_detected": true
+  },
+  "verification_passed": false
+}
